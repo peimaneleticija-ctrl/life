@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#171819">
+  <meta name="description" content="A dark, minimal personal command center for planning, habits, school, fitness, and journaling.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <title>Life OS — Personal Command Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="wordmark" href="#" aria-label="Life OS home"><span class="mark">L/</span><span>LIFE<span class="muted">OS</span></span></a>
+      <div class="topbar-right">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span id="today-label" class="eyebrow">YOUR DAY</span>
+        <button id="open-settings" class="icon-button" aria-label="Open settings" title="Settings">☷</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero panel">
+        <div class="hero-meta"><span class="eyebrow">PERSONAL COMMAND CENTER</span><span id="date-label" class="mono"></span></div>
+        <h1 id="greeting">MAKE<br><span class="outline">TODAY</span><br>COUNT<span class="accent">.</span></h1>
+        <p class="hero-sub">Less noise. More intention.</p>
+        <div class="hero-bottom">
+          <div><span class="eyebrow">DAILY PROGRESS</span><div class="progress-number"><span id="daily-percent">0</span><small>%</small></div></div>
+          <div class="progress-track"><div id="daily-progress" class="progress-fill"></div></div>
+          <span id="task-count" class="mono small">0 / 0</span>
+        </div>
+      </section>
+
+      <nav class="nav-tabs" aria-label="Main navigation">
+        <button class="nav-tab active" data-page="overview">Overview</button>
+        <button class="nav-tab" data-page="planner">Planner</button>
+        <button class="nav-tab" data-page="habits">Habits</button>
+        <button class="nav-tab" data-page="fitness">Fitness</button>
+        <button class="nav-tab" data-page="school">School</button>
+        <button class="nav-tab" data-page="journal">Journal</button>
+      </nav>
+
+      <section id="page-overview" class="page active">
+        <div class="section-heading"><div><span class="eyebrow">01 / SNAPSHOT</span><h2>Today at a glance</h2></div><button id="quick-add" class="button button-light">+ Add task</button></div>
+        <div class="stats-grid">
+          <article class="stat-card panel"><span class="eyebrow">OPEN TASKS</span><strong id="open-tasks">0</strong><span class="stat-foot">Keep it moving</span></article>
+          <article class="stat-card panel"><span class="eyebrow">HABITS DONE</span><strong id="habit-count">0/0</strong><span class="stat-foot">Small wins stack</span></article>
+          <article class="stat-card panel"><span class="eyebrow">WORKOUTS</span><strong id="workout-count">0</strong><span class="stat-foot">Logged this week</span></article>
+          <article class="stat-card panel"><span class="eyebrow">WATER</span><strong><span id="water-count">0</span><small> / 8 cups</small></strong><div class="mini-water" id="water-dots"></div></article>
+        </div>
+        <div class="content-grid">
+          <article class="panel content-card">
+            <div class="card-heading"><div><span class="eyebrow">PRIORITIES</span><h3>Today's tasks</h3></div><button class="text-button" data-go="planner">View all ↗</button></div>
+            <form id="task-form" class="inline-form"><input id="task-input" maxlength="100" placeholder="Add a task…" required><button class="button" type="submit">Add</button></form>
+            <ul id="overview-task-list" class="task-list"></ul>
+          </article>
+          <article class="panel content-card">
+            <div class="card-heading"><div><span class="eyebrow">CONSISTENCY</span><h3>Habit check-in</h3></div><button class="text-button" data-go="habits">Manage ↗</button></div>
+            <ul id="overview-habit-list" class="habit-list"></ul>
+          </article>
+        </div>
+        <div class="content-grid lower-grid">
+          <article class="panel content-card">
+            <div class="card-heading"><div><span class="eyebrow">ACTIVITY / 7 DAYS</span><h3>Weekly output</h3></div><span class="tag">LIVE DATA</span></div>
+            <div class="chart-wrap"><canvas id="activity-chart" aria-label="Activity over the last seven days" role="img"></canvas></div>
+          </article>
+          
+        </div>
+      </section>
+
+      <section id="page-planner" class="page">
+        <div class="section-heading"><div><span class="eyebrow">02 / EXECUTION</span><h2>Planner</h2></div><span class="tag">TASK MANAGER</span></div>
+        <article class="panel content-card">
+          <form id="planner-form" class="task-create">
+            <input id="planner-task" maxlength="100" placeholder="What needs doing?" required>
+            <select id="task-priority" aria-label="Task priority"><option value="normal">Normal priority</option><option value="high">High priority</option><option value="low">Low priority</option></select>
+            <input id="task-date" type="date" aria-label="Due date">
+            <button class="button button-light" type="submit">Create task +</button>
+          </form>
+          <div class="filter-row"><button class="filter active" data-filter="all">All</button><button class="filter" data-filter="open">Open</button><button class="filter" data-filter="done">Completed</button></div>
+          <ul id="planner-task-list" class="task-list roomy"></ul>
+        </article>
+        <article class="panel content-card"><div class="card-heading"><div><span class="eyebrow">TIME BLOCKS</span><h3>Build your day</h3></div><span class="small muted">Quick plan</span></div>
+          <div class="schedule-list" id="schedule-list"></div>
+          <form id="schedule-form" class="inline-form"><input id="schedule-time" type="time" value="16:00" required><input id="schedule-title" placeholder="Study, workout, break…" maxlength="80" required><button class="button" type="submit">Add</button></form>
+        </article>
+      </section>
+
+      <section id="page-habits" class="page">
+        <div class="section-heading"><div><span class="eyebrow">03 / REPETITION</span><h2>Habits & routines</h2></div><span class="tag" id="habit-date-tag">TODAY</span></div>
+        <article class="panel content-card"><div class="card-heading"><div><span class="eyebrow">DAILY CHECKLIST</span><h3>Show up for yourself</h3></div><span class="mono small" id="habit-progress-label">0 / 0</span></div><div class="wide-progress"><div id="habit-progress-fill"></div></div><ul id="full-habit-list" class="habit-list roomy"></ul>
+          <form id="habit-form" class="inline-form"><input id="habit-input" maxlength="70" placeholder="Add a habit…" required><button class="button" type="submit">Add habit +</button></form>
+        </article>
+        <article class="panel content-card"><div class="card-heading"><div><span class="eyebrow">ROUTINE BUILDER</span><h3>Reset templates</h3></div></div><div class="routine-grid"><button class="routine-card" data-routine="Morning reset"><span class="routine-icon">01</span><strong>Morning reset</strong><small>Make bed · water · plan</small></button><button class="routine-card" data-routine="Evening reset"><span class="routine-icon">02</span><strong>Evening reset</strong><small>Tidy · prep · reflect</small></button><button class="routine-card" data-routine="Room reset"><span class="routine-icon">03</span><strong>Room reset</strong><small>Clear surfaces · reset space</small></button></div><p class="small muted" id="routine-feedback" aria-live="polite">Choose a template to add its steps to today's tasks.</p></article>
+      </section>
+
+      <section id="page-fitness" class="page">
+        <div class="section-heading"><div><span class="eyebrow">04 / CAPACITY</span><h2>Fitness log</h2></div><span class="tag">MOVE WITH INTENT</span></div>
+        <div class="stats-grid fitness-stats"><article class="stat-card panel"><span class="eyebrow">SESSIONS</span><strong id="fitness-sessions">0</strong><span class="stat-foot">Logged total</span></article><article class="stat-card panel"><span class="eyebrow">MINUTES</span><strong id="fitness-minutes">0</strong><span class="stat-foot">Total movement</span></article></div>
+        <article class="panel content-card"><div class="card-heading"><div><span class="eyebrow">LOG SESSION</span><h3>What did you do?</h3></div></div><form id="workout-form" class="stack-form"><label>Activity<input id="workout-name" placeholder="Calisthenics, cycling, walk…" maxlength="80" required></label><div class="two-fields"><label>Duration (min)<input id="workout-duration" type="number" min="1" max="600" value="30" required></label><label>Date<input id="workout-date" type="date" required></label></div><label>Notes (optional)<textarea id="workout-notes" rows="2" maxlength="250" placeholder="Skills, sets, how it felt…"></textarea></label><button class="button button-light" type="submit">Save session</button></form></article>
+        <article class="panel content-card"><div class="card-heading"><div><span class="eyebrow">RECENT ACTIVITY</span><h3>Training history</h3></div></div><ul id="workout-list" class="record-list"></ul></article>
+        <article class="panel content-card"><div class="card-heading"><div><span class="eyebrow">SKILL TRACKER</span><h3>Personal milestones</h3></div></div><form id="skill-form" class="inline-form"><input id="skill-input" placeholder="Skill or milestone…" maxlength="80" required><button class="button" type="submit">Add</button></form><ul id="skill-list" class="record-list"></ul></article>
+      </section>
+
+      <section id="page-school" class="page">
+        <div class="section-heading"><div><span class="eyebrow">05 / LEARNING</span><h2>School desk</h2></div><span class="tag">STAY SHARP</span></div>
+        <article class="panel content-card"><div class="card-heading"><div><span class="eyebrow">ASSIGNMENTS</span><h3>Deadlines & work</h3></div></div><form id="school-form" class="stack-form"><label>Assignment<input id="school-name" placeholder="Essay, theory, presentation…" maxlength="100" required></label><div class="two-fields"><label>Subject<input id="school-subject" placeholder="Math, piano…" maxlength="50" required></label><label>Due date<input id="school-date" type="date" required></label></div><button class="button button-light" type="submit">Add assignment</button></form><ul id="school-list" class="task-list roomy"></ul></article>
+        <article class="panel content-card"><div class="card-heading"><div><span class="eyebrow">GRADEBOOK</span><h3>Track results</h3></div></div><form id="grade-form" class="inline-form"><input id="grade-subject" placeholder="Subject" maxlength="50" required><input id="grade-value" placeholder="Grade (e.g. 9)" maxlength="12" required><button class="button" type="submit">Save</button></form><ul id="grade-list" class="record-list"></ul></article>
+      </section>
+
+      <section id="page-journal" class="page">
+        <div class="section-heading"><div><span class="eyebrow">06 / REFLECTION</span><h2>Journal</h2></div><span class="tag">PRIVATE BY DESIGN</span></div>
+        <article class="panel content-card"><div class="card-heading"><div><span class="eyebrow">DAILY ENTRY</span><h3>Clear the noise</h3></div></div><form id="journal-form" class="stack-form"><label>Date<input id="journal-date" type="date" required></label><label>What is on your mind?<textarea id="journal-text" rows="7" maxlength="5000" placeholder="Brain dump. No perfect wording needed."></textarea></label><div class="prompt-row"><button class="prompt" type="button" data-prompt="What went well today?">What went well?</button><button class="prompt" type="button" data-prompt="What felt difficult, and what would help?">What felt difficult?</button><button class="prompt" type="button" data-prompt="What is one thing I want to focus on tomorrow?">Tomorrow's focus</button></div><button class="button button-light" type="submit">Save entry</button></form></article>
+        <article class="panel content-card"><div class="card-heading"><div><span class="eyebrow">ARCHIVE</span><h3>Past entries</h3></div></div><ul id="journal-list" class="record-list"></ul></article>
+      </section>
+
+      <section id="page-settings" class="page">
+        <div class="section-heading"><div><span class="eyebrow">07 / CONTROL ROOM</span><h2>Settings</h2></div><span class="tag">YOUR SYSTEM</span></div>
+        <article class="panel content-card"><div class="card-heading"><div><span class="eyebrow">PERSONALIZE</span><h3>Display & identity</h3></div></div><form id="settings-form" class="stack-form"><label>What should we call you?<input id="user-name" maxlength="40" placeholder="Your name or nickname"></label><label>Accent color<select id="accent-select"><option value="#f4f1e9">Cream white</option><option value="#ffffff">Pure white</option><option value="#b8b8b8">Concrete grey</option></select></label><label>Daily focus<textarea id="focus-setting" rows="2" maxlength="160" placeholder="e.g. Finish maths homework"></textarea></label><label class="toggle-row"><span><strong>Compact mode</strong><small>Reduce spacing for a denser dashboard.</small></span><input id="compact-setting" type="checkbox"></label><button class="button button-light" type="submit">Save settings</button></form><p id="settings-feedback" class="small muted" aria-live="polite"></p></article>
+        <article class="panel content-card"><div class="card-heading"><div><span class="eyebrow">YOUR DATA</span><h3>Backup & reset</h3></div></div><p class="small muted">Your data is stored in this browser on this device. Export a backup before clearing it.</p><div class="button-row"><button id="export-data" class="button">Export JSON</button><label class="button file-button">Import JSON<input id="import-data" type="file" accept="application/json,.json" hidden></label><button id="reset-data" class="button button-danger">Reset all data</button></div></article>
+      </section>
+    </main>
+    <footer><span class="wordmark footer-mark"><span class="mark">L/</span> LIFE<span class="muted">OS</span></span><span class="mono small">BUILD YOUR OWN SYSTEM.</span></footer>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+  <script>if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js").catch(() => {})); }</script>
+</body>
+</html>
